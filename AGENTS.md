@@ -113,3 +113,8 @@ cd ../bgg
 - `decision-documenter` records decisions as ADRs in `docs/adr/` and updates the index.
 
 The installer uses relative symlinks by default; pass `--copy` when a service cannot reference the sibling `bgg-platform` checkout.
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->
