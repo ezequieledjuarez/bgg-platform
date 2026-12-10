@@ -1,0 +1,18 @@
+###
+# Native micro container for {{SERVICE}}; smallest Quarkus native image.
+#
+# Before building: ./mvnw package -Dnative
+# Build: podman build -f src/main/docker/Containerfile.native-micro -t quarkus/{{SERVICE}}-native .
+# Run:   podman run -i --rm -p {{PORT}}:8080 quarkus/{{SERVICE}}-native
+###
+FROM quay.io/quarkus/ubi10-quarkus-micro-image:2.0
+WORKDIR /work/
+RUN chown 1001 /work \
+    && chmod "g+rwX" /work \
+    && chown 1001:root /work
+COPY --chown=1001:root --chmod=0755 target/*-runner /work/application
+
+EXPOSE 8080
+USER 1001
+
+ENTRYPOINT ["./application", "-Dquarkus.http.host=0.0.0.0"]
