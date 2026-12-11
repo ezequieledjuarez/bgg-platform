@@ -1,0 +1,59 @@
+{
+  "realm": "bgg",
+  "enabled": true,
+  "displayName": "bgg local development",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "catalog-admin",
+        "description": "Can manage the products catalog",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "bgg"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "bgg",
+      "name": "bgg products service",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "catalog-admin",
+      "enabled": true,
+      "email": "catalog-admin@example.com",
+      "firstName": "Catalog",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "catalog-admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "catalog-admin"
+      ]
+    }
+  ]
+}
