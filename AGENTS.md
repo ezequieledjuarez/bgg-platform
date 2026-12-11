@@ -46,7 +46,7 @@ source scripts/podman-env.sh         # or ../bgg-platform/scripts/podman-env.sh
 
 `scripts/podman-env.sh` exports `DOCKER_HOST` (Podman socket) and `TESTCONTAINERS_RYUK_DISABLED=true` for rootless Podman. Without a running socket, Maven tests fail with `Previous attempts to find a Docker environment failed` (Testcontainers wording; it is still Podman).
 
-Local infrastructure: `podman compose up -d` using `compose.yaml` (Keycloak + its PostgreSQL).
+Local infrastructure: copy `.env.example` to `.env` (Git-ignored) and run `podman compose up -d` using `compose.yaml`. The file holds no credentials; compose fails closed when a variable is missing. The stack provides Keycloak with its own PostgreSQL and a shared dev PostgreSQL hosting one database per service (`bgg_products`, `bgg_auth`, `bgg_payments`). `postgres/init/` creates roles and databases on first start only, so it needs an empty data volume. In `dev` a service connects to this PostgreSQL through the service `BGG_<SERVICE>_*` variables; `test` keeps using Dev Services.
 
 ## Service conventions
 

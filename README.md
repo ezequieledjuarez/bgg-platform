@@ -33,12 +33,22 @@ Every domain stays inside its service and follows `Controller -> Service -> Repo
 
 ## Podman-only workflow
 
+Create your local environment file from the committed template, then start the
+local infrastructure:
+
 ```bash
+cp .env.example .env   # dev-only credentials; .env is ignored by Git
 systemctl --user enable podman.socket --now
 source scripts/podman-env.sh
 podman info
 podman compose up -d
 ```
+
+`compose.yaml` reads every credential from `.env`; it holds no secrets. The
+stack provides Keycloak with its own PostgreSQL, plus a shared dev PostgreSQL
+that hosts one database per service (`bgg_products`, `bgg_auth`,
+`bgg_payments`). Databases and roles are created on first start by
+`postgres/init/`; the script only runs against an empty data volume.
 
 From a service repository, source the shared script or copy it locally:
 
@@ -47,7 +57,16 @@ source ../bgg-platform/scripts/podman-env.sh
 ./mvnw test
 ```
 
-No Docker daemon is used. Testcontainers/Quarkus Dev Services connect to the Podman socket through `DOCKER_HOST`.
+In `dev`, a service connects to the compose PostgreSQL from `.env`; export the
+variables before starting it:
+
+```bash
+set -a && source ../bgg-platform/.env && set +a
+./mvnw quarkus:dev
+```
+
+`test` keeps using Quarkus Dev Services, which start an isolated PostgreSQL
+through the Podman socket. No Docker daemon is used.
 
 ## Skills
 
@@ -105,6 +124,8 @@ bgg-platform/
 ├── docs/adr/             # architecture decision records
 ├── docs/stories/         # pre-spec product stories and epics
 ├── keycloak/             # development-only Keycloak realm import
+├── postgres/init/        # dev-only per-service database bootstrap
 ├── scripts/              # Podman helpers and agent installer
+├── .env.example          # committed template; copy to .env
 └── compose.yaml          # Keycloak + PostgreSQL for local infrastructure
 ```

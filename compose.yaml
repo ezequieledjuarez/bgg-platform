@@ -4,13 +4,13 @@ services:
   keycloak-db:
     image: docker.io/library/postgres:17
     environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: keycloak
+      POSTGRES_DB: ${POSTGRES_KEYCLOAK_DB:?set POSTGRES_KEYCLOAK_DB in .env}
+      POSTGRES_USER: ${POSTGRES_KEYCLOAK_USER:?set POSTGRES_KEYCLOAK_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_KEYCLOAK_PASSWORD:?set POSTGRES_KEYCLOAK_PASSWORD in .env}
     volumes:
       - keycloak-db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -20,12 +20,12 @@ services:
     # ponytail: dev-only realm import and credentials, replace with managed production configuration
     command: ["start-dev", "--http-port=8180", "--import-realm"]
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?set KEYCLOAK_ADMIN_USER in .env}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set KEYCLOAK_ADMIN_PASSWORD in .env}
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
-      KC_DB_USERNAME: keycloak
-      KC_DB_PASSWORD: keycloak
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/${POSTGRES_KEYCLOAK_DB:?set POSTGRES_KEYCLOAK_DB in .env}
+      KC_DB_USERNAME: ${POSTGRES_KEYCLOAK_USER:?set POSTGRES_KEYCLOAK_USER in .env}
+      KC_DB_PASSWORD: ${POSTGRES_KEYCLOAK_PASSWORD:?set POSTGRES_KEYCLOAK_PASSWORD in .env}
     volumes:
       - ./keycloak/realm-bgg.json:/opt/keycloak/data/import/realm-bgg.json:ro
     ports:
@@ -34,5 +34,29 @@ services:
       keycloak-db:
         condition: service_healthy
 
+  # Shared dev PostgreSQL hosting one database per service.
+  # ponytail: single dev container, split into one instance per service when
+  # failure isolation or independent scaling is required.
+  postgres:
+    image: docker.io/library/postgres:17
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:?set POSTGRES_SUPERUSER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set POSTGRES_SUPERUSER_PASSWORD in .env}
+      BGG_PRODUCTS_DB: ${BGG_PRODUCTS_DB:?set BGG_PRODUCTS_DB in .env}
+      BGG_PRODUCTS_USER: ${BGG_PRODUCTS_USER:?set BGG_PRODUCTS_USER in .env}
+      BGG_PRODUCTS_PASSWORD: ${BGG_PRODUCTS_PASSWORD:?set BGG_PRODUCTS_PASSWORD in .env}
+    volumes:
+      - service-db-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro,z
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   keycloak-db-data:
+  service-db-data:
