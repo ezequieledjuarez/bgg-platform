@@ -153,6 +153,10 @@ User -> Keycloak -> JWT with realm role "catalog-admin"
 ## Decisions
 
 - One PostgreSQL database per service; Flyway owns the schema (ADR 0004).
+- Prices are expressed in ARS; the MVP has no currency column.
+- Product language is free text (max 40), not a closed enum.
+- SKU and slug are caller-provided by admins; the service does not generate them.
+- Categories and tags are free text, case-sensitive as stored.
 - Physical weight is stored as an integer number of grams.
 - Categories are multi-valued; language is single-valued.
 - Stock is edited through admin product create/update; no reservations yet.

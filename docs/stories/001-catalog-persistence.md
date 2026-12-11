@@ -6,7 +6,7 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P1 |
-| Status | Draft |
+| Status | Ready |
 | Depends on | none |
 | Contract | `contracts/products.yaml` (created in STORY-006) |
 | Spec | Pending |
@@ -15,10 +15,11 @@
 
 ## Context
 
-The products service currently contains only the generated `GreetingResource`
-and `MyEntity` scaffold. Before any public or admin catalog behavior can exist,
-`bgg` needs a Flyway-managed schema, a product model, repository access and the
-platform observability baseline.
+The Flyway schema, datasource wiring, observability dependencies and a
+dev-only seed already exist as a baseline. This story now covers the remaining
+persistence slice: the `Product` model, the repository and its tests. Before
+any public or admin catalog behavior can exist, `bgg` needs that product model
+and repository access on top of the Flyway-managed schema.
 
 ## User story
 
@@ -33,6 +34,9 @@ the products service so that catalog features have one reliable source of truth.
 - A product can have many categories and many tags; it has exactly one
   language.
 - Physical box weight is stored as a positive number of grams.
+- Prices are expressed in ARS; the MVP has no currency column.
+- The language is free text (max 40), not a closed list.
+- Categories and tags are free text, case-sensitive as stored.
 - Inactive products remain persisted and are filtered by public queries later.
 - No production seed data is created by a Flyway migration.
 

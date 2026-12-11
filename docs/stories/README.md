@@ -77,7 +77,7 @@ Epic: [Products catalog MVP](epic-products-catalog-mvp.md)
 
 | Story | Title | Priority | Status |
 | --- | --- | --- | --- |
-| [STORY-001](001-catalog-persistence.md) | Catalog persistence and service baseline | P1 | Draft |
+| [STORY-001](001-catalog-persistence.md) | Catalog persistence and service baseline | P1 | Ready |
 | [STORY-002](002-catalog-browse.md) | Public catalog browse | P1 | Draft |
 | [STORY-003](003-catalog-search-filter.md) | Catalog search and filters | P1 | Draft |
 | [STORY-004](004-product-detail.md) | Product detail | P1 | Draft |
