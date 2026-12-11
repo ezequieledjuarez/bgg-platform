@@ -26,17 +26,19 @@ skipped and the risk.
 2. Load the relevant skill with the `skill` tool:
    - `ponytail` for every code change.
    - `quarkus-api-endpoint` for REST, DTO or error-mapping changes.
-   - `quarkus-persistence-migration` for entities, queries or Flyway migrations.
+   - `quarkus-persistence-migration` for models, queries or Flyway migrations.
    - `quarkus-testing-podman` when a test needs PostgreSQL.
-3. Inspect the existing resource, service, entity, migration and test patterns. Follow them instead of introducing a new style.
+3. Inspect the existing controller, service, repository, model, migration and test patterns. Follow them instead of introducing a new style.
 
 ## Rules
 
 - Stack: Java 25, Quarkus 4.0.1, Maven wrapper, package `org.ecommerce.<service>`.
 - Podman only. Never add Docker commands, files or wording.
 - One PostgreSQL database per service. Flyway owns the schema; never rely on Hibernate DDL.
-- Flyway-managed entities extend `PanacheEntityBase` with `@Id @GeneratedValue(strategy = GenerationType.IDENTITY)`.
-- Never expose JPA entities from REST. Use DTO records and map in one place.
+- Every domain follows `Controller -> Service -> Repository`: controllers import only the service interface and DTOs; services own use cases and `@Transactional` writes; repositories own Panache and models.
+- Use `XController`, `XService` + `XServiceImpl`, `XRepository` + `XRepositoryImpl`, with packages `controller`, `service`, `repository`, `model`, `dto`, `mapper`, `exception`.
+- Flyway-managed models live in `model/` and extend `PanacheEntityBase` with `@Id @GeneratedValue(strategy = GenerationType.IDENTITY)`.
+- Never expose models from controllers. Use DTO records and convert `model <-> dto` only in the mapper.
 - Keep production credentials in environment variables. Never log or commit secrets.
 - Make the smallest coherent change. Do not rewrite unrelated code or reformat whole files.
 - Add a new Flyway migration for every schema change. Never edit a migration that has already run.

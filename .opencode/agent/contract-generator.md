@@ -29,7 +29,7 @@ and end with what you skipped and the compatibility risk.
 - Treat `bgg-platform/contracts` as the source of truth for cross-service APIs.
 - Use stable `operationId` values, tags, examples and explicit 4xx/5xx responses.
 - Reuse the shared `ProblemDetail` schema with `application/problem+json`.
-- Expose DTOs only. Never expose JPA entities, internal IDs that are not part of the API, or database columns.
+- Expose DTOs only. Never expose JPA models, internal IDs that are not part of the API, or database columns.
 - Define pagination, filtering and sorting explicitly when the endpoint supports them.
 - Define security schemes when OIDC applies; mark public operations explicitly.
 - Never put real secrets, tokens or personal data in examples.

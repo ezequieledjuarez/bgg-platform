@@ -1,11 +1,9 @@
-package {{PACKAGE}}.resource;
+package {{PACKAGE}}.controller;
 
 import {{PACKAGE}}.dto.Create{{RESOURCE}}Request;
 import {{PACKAGE}}.dto.{{RESOURCE}}Response;
-import {{PACKAGE}}.entity.{{RESOURCE}};
-import {{PACKAGE}}.exception.NotFoundException;
+import {{PACKAGE}}.service.{{RESOURCE}}Service;
 
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -20,34 +18,24 @@ import org.eclipse.microprofile.openapi.annotations.Operation;
 @Path("/api/{{PATH}}")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-public class {{RESOURCE}}Resource {
+public class {{RESOURCE}}Controller {
+
+    private final {{RESOURCE}}Service {{RESOURCE_LOWER}}Service;
+
+    public {{RESOURCE}}Controller({{RESOURCE}}Service {{RESOURCE_LOWER}}Service) {
+        this.{{RESOURCE_LOWER}}Service = {{RESOURCE_LOWER}}Service;
+    }
 
     @GET
     @Path("/{id}")
     @Operation(summary = "Get one {{RESOURCE_LOWER}}")
     public {{RESOURCE}}Response get(@PathParam("id") Long id) {
-        return toResponse(find(id));
+        return {{RESOURCE_LOWER}}Service.get(id);
     }
 
     @POST
-    @Transactional
     @Operation(summary = "Create a {{RESOURCE_LOWER}}")
     public {{RESOURCE}}Response create(@Valid Create{{RESOURCE}}Request request) {
-        {{RESOURCE}} entity = new {{RESOURCE}}();
-        entity.name = request.name();
-        entity.persist();
-        return toResponse(entity);
-    }
-
-    private static {{RESOURCE}} find(Long id) {
-        {{RESOURCE}} entity = {{RESOURCE}}.findById(id);
-        if (entity == null) {
-            throw new NotFoundException("{{RESOURCE}} " + id + " not found");
-        }
-        return entity;
-    }
-
-    private static {{RESOURCE}}Response toResponse({{RESOURCE}} entity) {
-        return new {{RESOURCE}}Response(entity.id, entity.name);
+        return {{RESOURCE_LOWER}}Service.create(request);
     }
 }

@@ -1,4 +1,4 @@
-package {{PACKAGE}}.entity;
+package {{PACKAGE}}.model;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 

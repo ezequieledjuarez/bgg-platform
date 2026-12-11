@@ -8,7 +8,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 
 @QuarkusTest
-class {{RESOURCE}}ResourceTest {
+class {{RESOURCE}}ControllerTest {
 
     @Test
     void createAndGet() {

@@ -35,6 +35,7 @@ risk.
 ## Rules
 
 - Test behavior and contracts, not private implementation details.
+- Exercise HTTP through the controller and business rules through the service. Do not assert repository or Panache internals; the controller must only know DTOs.
 - Cover the happy path plus validation, boundaries, not-found, conflict, transaction and error-mapping behavior that the change affects.
 - Keep tests deterministic: no sleeps, no order dependence, unique data per test, and no shared mutable state.
 - Do not weaken production code or assertions to make a test pass. If you find a production defect, report it instead of changing production behavior.

@@ -5,7 +5,7 @@ description: Create a new Quarkus microservice for the bgg portfolio with the st
 
 # Quarkus Service Scaffold
 
-Create a new service repository that matches the bgg portfolio. Read `references/conventions.md` before starting.
+Create a new service repository that matches the bgg portfolio. Read `references/conventions.md` before starting. Every domain in the new service must follow `Controller -> Service -> Repository` with `model`/`dto` separation (see ADR 0003).
 
 ## Ponytail discipline
 
@@ -38,8 +38,8 @@ Confirm or infer:
 3. Copy the templates, preserving the paths in `references/conventions.md`:
    - `templates/pom.xml` -> `pom.xml`
    - `templates/application.properties` -> `src/main/resources/application.properties`
-   - `templates/PingResource.java` -> `src/main/java/{{PACKAGE}}/resource/PingResource.java`
-   - `templates/PingResourceTest.java` -> `src/test/java/{{PACKAGE}}/PingResourceTest.java`
+   - `templates/PingController.java` -> `src/main/java/{{PACKAGE}}/controller/PingController.java`
+   - `templates/PingControllerTest.java` -> `src/test/java/{{PACKAGE}}/PingControllerTest.java`
    - `templates/Containerfile.jvm`, `templates/Containerfile.native-micro` -> `src/main/docker/`
    - `templates/.containerignore` -> `.containerignore`
    - `templates/ci.yml` -> `.github/workflows/ci.yml`
@@ -86,12 +86,15 @@ Use `--copy` instead of relative symlinks when the repository cannot reference t
 
 - Start from the templates, then delete every file, dependency, property,
   package and method the service does not use before the first build.
-- Create `service/`, `repository/` or extra packages only when the service
-  actually uses them.
+- The scaffold has no domain, so it starts with `controller/` only. Create
+  `service/`, `repository/`, `model/`, `dto/`, `mapper/` and `exception/` when the
+  first real domain arrives, following `Controller -> Service -> Repository`.
+- Keep the dependency direction: a controller never imports a repository, model
+  or Panache; services own transactions; models never leave service/repository.
 - Keep only non-default configuration; do not restate Quarkus defaults.
 - Podman only: never add Docker commands or wording.
 - Never share a database between services.
 - Flyway owns the schema; Hibernate schema management stays `none`.
-- Use `PanacheEntityBase` with explicit `GenerationType.IDENTITY` for persisted entities (see `quarkus-persistence-migration`).
+- Use `PanacheEntityBase` with explicit `GenerationType.IDENTITY` for models in `model/` (see `quarkus-persistence-migration`).
 - Keep production credentials in environment variables only.
 - If the target repository already exists, adapt it instead of overwriting files.
