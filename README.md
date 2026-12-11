@@ -10,7 +10,7 @@ Shared conventions, skills and local infrastructure for the bgg portfolio: separ
 | `bgg-auth`      | auth     | 8081  | `bgg_auth`      |
 | `bgg-payments`  | payments | 8082  | `bgg_payments`  |
 
-Every service is a separate Git repository cloned next to this one. Never share a database or JPA entities between services.
+Every service is a separate Git repository cloned next to this one. Never share a database or JPA models between services.
 
 ## Stack
 
@@ -19,6 +19,17 @@ Every service is a separate Git repository cloned next to this one. Never share 
 - REST between services now, Kafka/RabbitMQ later
 - Keycloak/OIDC for authentication; services are OAuth2 resource servers
 - SmallRye Health (`/q/health`), Micrometer/Prometheus (`/q/metrics`), OpenAPI (`/q/openapi`)
+
+## Service architecture
+
+Every domain stays inside its service and follows `Controller -> Service -> Repository`:
+
+- `controller/`: `*Controller`, HTTP and OpenAPI only; never touches repositories, models or Panache.
+- `service/`: `*Service` interface plus `*ServiceImpl`; owns use cases and transactions.
+- `repository/`: `*Repository` interface plus `*RepositoryImpl`; owns persistence and Panache.
+- `model/`: JPA entities mapped to the database.
+- `dto/`: API request and response records.
+- `mapper/`: the only place that converts `model <-> dto`.
 
 ## Podman-only workflow
 
@@ -52,7 +63,7 @@ Project skills live in `.opencode/skills/` and are referenced from each service'
 - `ponytail` — smallest complete change; applies to every skill, agent and code path.
 - `quarkus-service-scaffold` — create a new service consistently.
 - `quarkus-api-endpoint` — add a REST endpoint, DTOs, errors and tests.
-- `quarkus-persistence-migration` — add a Panache entity and Flyway migration.
+- `quarkus-persistence-migration` — add a Panache model, repository and Flyway migration.
 - `quarkus-testing-podman` — run and troubleshoot tests with Podman.
 
 All skills and agents follow the `ponytail` ruleset. Add a `Ponytail discipline` section to any new skill.
@@ -68,8 +79,9 @@ Shared subagents live in `.opencode/agent/` and are installed into each service 
 - `contract-generator` — maintain OpenAPI contracts under `contracts/`.
 - `api-documenter` — maintain human-readable API docs under `docs/api/` from the contract.
 - `decision-documenter` — record decisions as ADRs under `docs/adr/` and update the index.
+- `git-committer` — review pending changes for secrets or PII, then commit them with Conventional Commits 1.0.0.
 
-Typical flow: `code-implementer` → `unit-test-writer` → `integration-test-writer` → `contract-generator` → `api-documenter` → `security-reviewer` → `decision-documenter`.
+Typical flow: `code-implementer` → `unit-test-writer` → `integration-test-writer` → `contract-generator` → `api-documenter` → `security-reviewer` → `decision-documenter` → `git-committer`.
 
 Engram MCP is enabled per repository in `opencode.json` with `ENGRAM_PROJECT` (`bgg`, `bgg-platform`, future service ids). Files under `docs/` and `contracts/` remain the source of truth; the Engram executable path is machine-specific.
 
@@ -91,6 +103,8 @@ bgg-platform/
 ├── contracts/            # OpenAPI contracts shared between services
 ├── docs/api/             # human-readable API documentation
 ├── docs/adr/             # architecture decision records
+├── docs/stories/         # pre-spec product stories and epics
+├── keycloak/             # development-only Keycloak realm import
 ├── scripts/              # Podman helpers and agent installer
 └── compose.yaml          # Keycloak + PostgreSQL for local infrastructure
 ```
