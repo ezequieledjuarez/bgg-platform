@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P1 |
-| Status | Ready |
+| Status | Done |
 | Depends on | none |
 | Contract | `contracts/products.yaml` (created in STORY-006) |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Spec | `bgg/specs/001-product-persistence/spec.md` |
+| Plan | `bgg/specs/001-product-persistence/plan.md` |
+| Tasks | `bgg/specs/001-product-persistence/tasks.md` |
 
 ## Context
 
@@ -80,6 +80,10 @@ the products service so that catalog features have one reliable source of truth.
 
 ## Technical notes
 
+Baseline status: dependencies, the Flyway migration, datasource configuration
+and the dev seed are already implemented. This plan covers the remaining
+`Product` model, repository and tests.
+
 ### Architecture and packages
 
 - No controller is added in this story.
@@ -108,7 +112,7 @@ Add to `bgg/src/main/resources/application.properties`:
 - `quarkus.flyway.locations=db/migration`
 - `%dev.quarkus.flyway.locations=db/migration,db/dev`
 - Production datasource values come from `DB_URL`, `DB_USER` and `DB_PASSWORD`;
-  dev and test use Dev Services.
+  `dev` uses the compose PostgreSQL and `test` uses Dev Services.
 
 Flyway runs only against the service database.
 
@@ -228,8 +232,8 @@ None.
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
+- Spec: `bgg/specs/001-product-persistence/spec.md`
+- Plan: `bgg/specs/001-product-persistence/plan.md`
+- Tasks: `bgg/specs/001-product-persistence/tasks.md`
 - Contract: `contracts/products.yaml` in STORY-006
-- Evidence: Pending
+- Evidence: `./mvnw clean test` green (16 tests: 13 repository, 3 platform endpoints); dev profile health/metrics/OpenAPI `200`; dev seed `49|61|0`
