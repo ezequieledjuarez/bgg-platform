@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P1 |
-| Status | Draft |
+| Status | Done |
 | Depends on | [STORY-001](001-catalog-persistence.md), [STORY-002](002-catalog-browse.md) |
-| Contract | `contracts/products.yaml` (created in STORY-006) |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Contract | `contracts/products.yaml` (search/filter subset; consolidated in STORY-006) |
+| Spec | `bgg/specs/003-catalog-search-filter/spec.md` |
+| Plan | `bgg/specs/003-catalog-search-filter/plan.md` |
+| Tasks | `bgg/specs/003-catalog-search-filter/tasks.md` |
 
 ## Context
 
@@ -230,8 +230,8 @@ None.
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
-- Contract: `contracts/products.yaml` in STORY-006
-- Evidence: Pending
+- Spec: `bgg/specs/003-catalog-search-filter/spec.md`
+- Plan: `bgg/specs/003-catalog-search-filter/plan.md`
+- Tasks: `bgg/specs/003-catalog-search-filter/tasks.md`
+- Contract: `contracts/products.yaml` (search/filter subset; consolidated in STORY-006)
+- Evidence: `./mvnw clean test` green (38 tests: 16 repository, 19 controller, 3 platform endpoints); `./mvnw verify` green; dev with 49 products: `q=catan` matches publisher "Catan Studio / Devir", `q=maldito` returns 18, `category=Juegos de Estrategia` 42, `language=es&year=2019` 19, `minPrice=65000&maxPrice=70000` 2 including 65000, `players=4` 47, combined filters page 0/1 report totals 17/4; invalid `minPrice`, inverted range, `players=0` and `year=3000` return `400 application/problem+json` with field errors; no match returns `200` with empty content; `/q/openapi` lists all 11 query parameters; contract lint clean
