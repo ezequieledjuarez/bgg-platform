@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: Products API
-  version: 0.1.0
+  version: 0.2.0
   description: |
-    Public product catalog contract for the `bgg` service. This first version
-    covers the browse endpoint; later stories extend it with search, filters,
+    Public product catalog contract for the `bgg` service. This version covers
+    the browse endpoint with search and filters; later stories extend it with
     product detail and admin operations.
   contact:
     name: bgg-platform
@@ -55,15 +55,75 @@ paths:
               - price_desc
               - newest
             default: name
+        - name: q
+          in: query
+          required: false
+          description: >-
+            Case-insensitive contains match on name or publisher. Trimmed; a
+            blank value is ignored.
+          schema:
+            type: string
+            maxLength: 200
+        - name: category
+          in: query
+          required: false
+          description: Exact category the product must contain.
+          schema:
+            type: string
+            maxLength: 80
+        - name: tag
+          in: query
+          required: false
+          description: Exact tag the product must contain.
+          schema:
+            type: string
+            maxLength: 60
+        - name: language
+          in: query
+          required: false
+          description: Exact product language.
+          schema:
+            type: string
+            maxLength: 40
+        - name: minPrice
+          in: query
+          required: false
+          description: Inclusive minimum price in ARS.
+          schema:
+            type: number
+            minimum: 0
+        - name: maxPrice
+          in: query
+          required: false
+          description: Inclusive maximum price in ARS; not below minPrice.
+          schema:
+            type: number
+            minimum: 0
+        - name: players
+          in: query
+          required: false
+          description: Player count the product range must contain.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: year
+          in: query
+          required: false
+          description: Exact publication year, from 1000 up to the next calendar year.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1000
       responses:
         "200":
-          description: A page of active products.
+          description: A page of active products matching every supplied filter.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProductSummaryPage"
         "400":
-          description: Invalid page, size or sort value.
+          description: Invalid pagination, sort or filter value.
           content:
             application/problem+json:
               schema:
