@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P1 |
-| Status | Draft |
+| Status | Done |
 | Depends on | [STORY-001](001-catalog-persistence.md) |
-| Contract | `contracts/products.yaml` (created in STORY-006) |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Contract | `contracts/products.yaml` (browse subset; consolidated in STORY-006) |
+| Spec | `bgg/specs/002-catalog-browse/spec.md` |
+| Plan | `bgg/specs/002-catalog-browse/plan.md` |
+| Tasks | `bgg/specs/002-catalog-browse/tasks.md` |
 
 ## Context
 
@@ -99,7 +99,9 @@ imports the repository, model or Panache.
 ### Dependencies
 
 Add `quarkus-hibernate-validator` for request validation if it is not already
-present. No other dependency is required.
+present. No other dependency is required. The plan parses `page`/`size` query
+strings in the service and validates the sort whitelist explicitly, so no
+validator dependency is added.
 
 ### Configuration
 
@@ -220,8 +222,8 @@ None.
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
-- Contract: `contracts/products.yaml` in STORY-006
-- Evidence: Pending
+- Spec: `bgg/specs/002-catalog-browse/spec.md`
+- Plan: `bgg/specs/002-catalog-browse/plan.md`
+- Tasks: `bgg/specs/002-catalog-browse/tasks.md`
+- Contract: `contracts/products.yaml` (browse subset; consolidated in STORY-006)
+- Evidence: `./mvnw clean test` green (28 tests: 13 repository, 12 controller, 3 platform endpoints); dev browse returns 49 active products, `price_desc` order is correct, `size=101` returns `400 application/problem+json` with `instance` and field error; `/q/openapi` exposes `/api/v1/products`; contract lint clean
