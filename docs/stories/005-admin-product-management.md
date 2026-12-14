@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P2 |
-| Status | Draft |
+| Status | Done |
 | Depends on | [STORY-001](001-catalog-persistence.md) |
-| Contract | `contracts/products.yaml` (created in STORY-006) |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Contract | `contracts/products.yaml` v0.4.0 (admin subset; consolidated in STORY-006) |
+| Spec | `bgg/specs/005-admin-product-management/spec.md` |
+| Plan | `bgg/specs/005-admin-product-management/plan.md` |
+| Tasks | `bgg/specs/005-admin-product-management/tasks.md` |
 
 ## Context
 
@@ -270,7 +270,8 @@ Logs must not include tokens, passwords or full request bodies.
   - Create, list, detail, update, archive and reactivate.
   - Admin list includes inactive products.
   - Duplicate SKU and slug return `409`.
-  - Invalid payloads return `400` with field errors.
+  - Invalid payloads return `400` with field errors; malformed JSON, wrong
+    field types and empty bodies return `400 application/problem+json`.
   - Unknown id returns `404`.
   - No token returns `401`.
   - Wrong role returns `403`.
@@ -305,11 +306,12 @@ None.
 - `// ponytail: no audit log, add when regulatory or operational traceability requires it`
 - `# ponytail: dev-only Keycloak realm and credentials, replace with managed production configuration`
 - `// ponytail: no real Keycloak integration test in CI, add when auth regressions justify a containerized IdP test`
+- `# ponytail: bearer audience is not enforced; add quarkus.oidc.token.audience and a Keycloak audience mapper when multiple clients share the realm`
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
-- Contract: `contracts/products.yaml` in STORY-006
-- Evidence: Pending
+- Spec: `bgg/specs/005-admin-product-management/spec.md`
+- Plan: `bgg/specs/005-admin-product-management/plan.md`
+- Tasks: `bgg/specs/005-admin-product-management/tasks.md`
+- Contract: `contracts/products.yaml` v0.4.0 (admin subset; consolidated in STORY-006)
+- Evidence: `./mvnw clean verify` green (60 tests: 3 platform endpoints, 23 product controller, 19 repository, 15 admin controller); real Keycloak `catalog-admin` token against dev: create `201`, update `200` with a new `updatedAt`, duplicate SKU `409`, invalid payload, malformed JSON and empty body `400 application/problem+json`, no token `401 application/problem+json`, archive `204`, repeated archive `204`, admin detail and list still return the archived product, public read after archive `404`, reactivate `200` and public read `200`; wrong field type `400` and wrong-role `403` are covered by `AdminProductControllerTest`; security review found no Critical, High or Medium issues; `/q/openapi` exposes `bearerAuth` and the five admin operations; contract lint clean
