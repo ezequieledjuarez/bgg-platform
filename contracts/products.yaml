@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
   title: Products API
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Public product catalog contract for the `bgg` service. This version covers
-    the browse endpoint with search and filters; later stories extend it with
-    product detail and admin operations.
+    the browse endpoint with search and filters and product detail by public
+    slug; later stories extend it with admin operations.
   contact:
     name: bgg-platform
   license:
@@ -128,6 +128,40 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetail"
+  /api/v1/products/{slug}:
+    get:
+      operationId: getProductBySlug
+      summary: Get an active product by slug
+      description: >-
+        Returns the public detail of one active product. Unknown and inactive
+        slugs both return the same not-found problem. No authentication is
+        required.
+      tags:
+        - Products
+      security: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          description: Public product slug.
+          schema:
+            type: string
+            maxLength: 160
+            examples:
+              - catan
+      responses:
+        "200":
+          description: The public detail of an active product.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDetail"
+        "404":
+          description: No active product matches the slug.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
 components:
   schemas:
     ProductSummary:
@@ -219,6 +253,18 @@ components:
             maxLength: 60
           examples:
             - - clasico
+    ProductDetail:
+      allOf:
+        - $ref: "#/components/schemas/ProductSummary"
+        - type: object
+          description: Full public detail of one active product.
+          required:
+            - description
+          properties:
+            description:
+              type: [string, "null"]
+              examples:
+                - Comercio y expansion en la isla de Catan.
     ProductSummaryPage:
       type: object
       description: A page of product summaries.
