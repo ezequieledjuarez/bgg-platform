@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` |
 | Priority | P1 |
-| Status | Draft |
+| Status | Done |
 | Depends on | [STORY-001](001-catalog-persistence.md) |
-| Contract | `contracts/products.yaml` (created in STORY-006) |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Contract | `contracts/products.yaml` (detail subset; consolidated in STORY-006) |
+| Spec | `bgg/specs/004-product-detail/spec.md` |
+| Plan | `bgg/specs/004-product-detail/plan.md` |
+| Tasks | `bgg/specs/004-product-detail/tasks.md` |
 
 ## Context
 
@@ -164,8 +164,8 @@ None.
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
-- Contract: `contracts/products.yaml` in STORY-006
-- Evidence: Pending
+- Spec: `bgg/specs/004-product-detail/spec.md`
+- Plan: `bgg/specs/004-product-detail/plan.md`
+- Tasks: `bgg/specs/004-product-detail/tasks.md`
+- Contract: `contracts/products.yaml` (detail subset; consolidated in STORY-006)
+- Evidence: `./mvnw clean verify` green (43 tests: 3 platform, 23 controller, 17 repository); dev `GET /api/v1/products/ark-nova` returns `200` with all public fields and no `sku`, `active`, `createdAt` or `updatedAt`; unknown `does-not-exist` and case-mismatched `ARK-NOVA` return `404 application/problem+json`; `/q/openapi` lists `/api/v1/products/{slug}`; contract lint clean; inactive-slug `404` covered by automated test
