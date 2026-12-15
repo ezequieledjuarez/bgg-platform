@@ -7,7 +7,7 @@ reports drift instead of changing the contract.
 
 | Context | Contract (when present) | Human doc | Status |
 | ------- | ----------------------- | --------- | ------ |
-| products | `contracts/products.yaml` | `products.md` | pending |
+| products | `contracts/products.yaml` | `products.md` | available |
 | auth | `contracts/auth.yaml` | `auth.md` | pending |
 | payments | `contracts/payments.yaml` | `payments.md` | pending |
 
