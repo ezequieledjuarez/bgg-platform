@@ -6,12 +6,12 @@
 | Epic | [EPIC-PRODUCTS-CATALOG-MVP](epic-products-catalog-mvp.md) |
 | Service | `bgg` and `bgg-platform` |
 | Priority | P2 |
-| Status | Draft |
+| Status | Done |
 | Depends on | [STORY-001](001-catalog-persistence.md) through [STORY-005](005-admin-product-management.md) |
-| Contract | `contracts/products.yaml` |
-| Spec | Pending |
-| Plan | Pending |
-| Tasks | Pending |
+| Contract | `contracts/products.yaml` v0.4.0 |
+| Spec | `bgg/specs/006-products-contracts-observability/spec.md` |
+| Plan | `bgg/specs/006-products-contracts-observability/plan.md` |
+| Tasks | `bgg/specs/006-products-contracts-observability/tasks.md` |
 
 ## Context
 
@@ -115,24 +115,24 @@ No model or repository change.
 - `GET /api/v1/products`
   - `page`, `size`, `sort`, `q`, `category`, `tag`, `language`, `minPrice`,
     `maxPrice`, `players`, `year`
-  - `200 PageResponseProductSummaryResponse`
+  - `200 ProductSummaryPage`
   - `400 ProblemDetail`
 - `GET /api/v1/products/{slug}`
-  - `200 ProductDetailResponse`
+  - `200 ProductDetail`
   - `404 ProblemDetail`
 - `GET /api/v1/admin/products`
   - bearer security
   - `page`, `size`, `sort`
-  - `200 PageResponseProductAdminResponse`
-  - `401`, `403`
+  - `200 ProductAdminPage`
+  - `400`, `401`, `403`
 - `GET /api/v1/admin/products/{id}`
-  - `200 ProductAdminResponse`
+  - `200 ProductAdmin`
   - `401`, `403`, `404`
 - `POST /api/v1/admin/products`
-  - `201 ProductAdminResponse`
+  - `201 ProductAdmin`
   - `400`, `401`, `403`, `409`
 - `PUT /api/v1/admin/products/{id}`
-  - `200 ProductAdminResponse`
+  - `200 ProductAdmin`
   - `400`, `401`, `403`, `404`, `409`
 - `DELETE /api/v1/admin/products/{id}`
   - `204`
@@ -140,13 +140,13 @@ No model or repository change.
 
 Schemas must include:
 
-- `ProductSummaryResponse`
-- `ProductDetailResponse`
-- `ProductAdminResponse`
+- `ProductSummary`
+- `ProductDetail`
+- `ProductAdmin`
 - `ProductCreateRequest`
 - `ProductUpdateRequest`
-- `PageResponseProductSummaryResponse`
-- `PageResponseProductAdminResponse`
+- `ProductSummaryPage`
+- `ProductAdminPage`
 - `ProblemDetail`
 - `FieldError`
 
@@ -193,11 +193,11 @@ Verify:
   - Asserts the `bearerAuth` security scheme exists and admin operations use it.
   - Does not assert every generated schema property; the contract file owns
     schema completeness.
-- `ObservabilityEndpointsTest`:
+- `PlatformEndpointsTest` (existing, extended):
   - `/q/health`, `/q/metrics`, `/q/openapi` and `/q/swagger-ui` return success.
 - Contract validation:
-  - Run the project's OpenAPI validator or a test-only parser over
-    `contracts/products.yaml`.
+  - Redocly lint over `contracts/products.yaml`; the service test suite does not
+    read the sibling platform checkout, so `bgg` CI stays self-contained.
 - Run with `source scripts/podman-env.sh && ./mvnw test`.
 
 ## Out of scope
@@ -226,9 +226,9 @@ None.
 
 ## Traceability
 
-- Spec: Pending
-- Plan: Pending
-- Tasks: Pending
-- Contract: `contracts/products.yaml`
+- Spec: `bgg/specs/006-products-contracts-observability/spec.md`
+- Plan: `bgg/specs/006-products-contracts-observability/plan.md`
+- Tasks: `bgg/specs/006-products-contracts-observability/tasks.md`
+- Contract: `contracts/products.yaml` v0.4.0 (complete public and admin surface)
 - Docs: `docs/api/products.md`
-- Evidence: Pending
+- Evidence: `npx --yes @redocly/cli lint contracts/products.yaml` clean; `./mvnw clean verify` green (65 tests: 4 platform endpoints, 4 OpenAPI contract, 23 product controller, 19 repository, 15 admin controller); dev smoke returned `200` for `/q/health`, `/q/metrics`, `/q/openapi` and `/q/swagger-ui`, public browse `200`, admin list without a token `401`, admin list with a real Keycloak `catalog-admin` token `200`; runtime `/q/openapi` exposes 4 paths, 7 operations and the `bearerAuth` HTTP bearer JWT scheme, with `bearerAuth` on all five admin operations and none on public operations

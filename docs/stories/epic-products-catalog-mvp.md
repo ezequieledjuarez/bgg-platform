@@ -4,10 +4,10 @@
 | --- | --- |
 | Epic | EPIC-PRODUCTS-CATALOG-MVP |
 | Service | [bgg](../../../bgg) |
-| Status | Draft |
+| Status | Done |
 | Priority | P1 |
-| Contracts | `contracts/products.yaml` |
-| Specs | Pending |
+| Contracts | `contracts/products.yaml` v0.4.0 |
+| Specs | `bgg/specs/001` through `bgg/specs/006` |
 
 ## Goal
 

@@ -82,7 +82,7 @@ Epic: [Products catalog MVP](epic-products-catalog-mvp.md)
 | [STORY-003](003-catalog-search-filter.md) | Catalog search and filters | P1 | Done |
 | [STORY-004](004-product-detail.md) | Product detail | P1 | Done |
 | [STORY-005](005-admin-product-management.md) | Admin product management | P2 | Done |
-| [STORY-006](006-products-contracts-observability.md) | Contracts, docs and observability consolidation | P2 | Draft |
+| [STORY-006](006-products-contracts-observability.md) | Contracts, docs and observability consolidation | P2 | Done |
 
 ## References
 
