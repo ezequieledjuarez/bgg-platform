@@ -803,16 +803,19 @@ components:
         errors:
           type: array
           items:
-            type: object
-            required:
-              - field
-              - message
-            properties:
-              field:
-                type: string
-                examples:
-                  - size
-              message:
-                type: string
-                examples:
-                  - must be between 1 and 100
+            $ref: "#/components/schemas/FieldError"
+    FieldError:
+      type: object
+      description: One field-level validation error.
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          examples:
+            - size
+        message:
+          type: string
+          examples:
+            - must be between 1 and 100
